@@ -1,0 +1,147 @@
+@import '../variables';
+
+.header {
+  background-color: $primary-blue;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  padding: 0 $spacing-lg;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  box-shadow: $shadow-sm;
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+  }
+
+  &__trigger {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: $spacing-sm;
+    color: $white;
+    transition: $transition-fast;
+    
+    &:hover {
+      opacity: 0.8;
+    }
+    
+    .hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      
+      span {
+        width: 30px;
+        height: 3px;
+        background-color: $white;
+        transition: $transition-fast;
+        border-radius: 1px;
+      }
+    }
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    color: $white;
+    
+    .logo-image {
+      height: 28px;
+      width: auto;
+      transition: $transition-fast;
+      filter: brightness(0) invert(1); // Makes the logo white
+      
+      &:hover {
+        transform: scale(1.05);
+      }
+    }
+  }
+
+  &__center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 0 $spacing-lg;
+  }
+}
+
+.search-bar {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  
+  .search-input {
+    width: 100%;
+    padding: $spacing-md $spacing-lg;
+    padding-right: 50px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    background-color: $white;
+    transition: $transition-fast;
+    box-shadow: $shadow-sm;
+    
+    &:focus {
+      box-shadow: $shadow-md;
+      transform: translateY(-1px);
+    }
+    
+    &::placeholder {
+      color: $light-text;
+    }
+  }
+  
+  .search-mic {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: $primary-blue;
+    cursor: pointer;
+    padding: 8px;
+    transition: $transition-fast;
+    border-radius: 50%;
+    
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+    
+    &:hover {
+      color: $dark-gray;
+      background-color: rgba($primary-blue, 0.1);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    &__center {
+      padding: 0 $spacing-sm;
+    }
+  }
+  
+  .search-bar {
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    &__logo {
+      .logo-image {
+        height: 24px;
+      }
+    }
+  }
+}

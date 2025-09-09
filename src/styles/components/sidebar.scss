@@ -1,0 +1,240 @@
+@import '../variables';
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 350px;
+  height: 100vh;
+  background-color: white;
+  
+  transform: translateX(-100%);
+  transition: transform $transition-normal;
+  z-index: 1001;
+  overflow-y: auto;
+
+  &--open {
+    transform: translateX(0);
+  }
+
+  &__header {
+    background-color: $primary-blue;
+    color: $white;
+    padding: $spacing-lg;
+    border-bottom: 1px solid rgba($white, 0.2);
+    position: relative;
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    
+    .logo-image {
+      height: 24px;
+      width: auto;
+      transition: $transition-fast;
+      filter: brightness(0) invert(1); // Makes the logo white
+    }
+    
+    .logo-text {
+      font-size: 20px;
+      font-weight: bold;
+    }
+  }
+
+  &__close {
+    position: absolute;
+    top: $spacing-lg;
+    right: $spacing-lg;
+    background: none;
+    border: none;
+    color: $white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    transition: $transition-fast;
+    
+    &:hover {
+      background-color: rgba($white, 0.1);
+    }
+  }
+
+  &__header-content {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+    margin-top: $spacing-lg;
+  }
+
+  &__content {
+    padding: $spacing-lg;
+    
+    .sidebar__nav-item {
+      color: $dark-gray;
+      
+      &:hover {
+        background-color: rgba($primary-blue, 0.1);
+      }
+    }
+  }
+
+  &__section {
+    margin-bottom: $spacing-xl;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__section-title {
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: $spacing-md;
+    color: $dark-gray;
+  }
+
+  &__login {
+    width: 40%;
+    background-color: $white;
+    color:$primary-blue ;
+    padding: 12px;
+  }
+
+  &__nav-item {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    padding: $spacing-sm 0;
+    cursor: pointer;
+    transition: $transition-fast;
+    border-radius: $border-radius-sm;
+    color: $white;
+    
+    &:hover {
+      background-color: rgba($white, 0.1);
+      padding-left: $spacing-sm;
+    }
+    
+    .nav-icon {
+      font-size: 16px;
+      color: $white;
+    }
+  }
+
+  &__divider {
+    height: 1px;
+    background-color: rgba($dark-gray, 0.2);
+    margin: $spacing-lg 0;
+  }
+
+  &__categories {
+    .sidebar__category {
+      cursor: pointer;
+      transition: $transition-fast;
+      color: $dark-gray;
+      
+      &:hover {
+        background-color: rgba($primary-blue, 0.1);
+      }
+      
+      .category__content {
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+        padding: $spacing-sm 0;
+        
+        .category__icon {
+          font-size: 16px;
+          width: 20px;
+          text-align: center;
+          color: $dark-gray;
+        }
+        
+        .category__name {
+          flex: 1;
+          color: $dark-gray;
+        }
+        
+        .category__arrow {
+          font-size: 12px;
+          transition: $transition-fast;
+          color: $dark-gray;
+          
+          &.expanded {
+            transform: rotate(90deg);
+          }
+        }
+      }
+    }
+  }
+
+  &__popular-lists {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+    
+    .popular-list-btn {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+      background: transparent;
+      border: 1px solid rgba($dark-gray, 0.3);
+      color: $dark-gray;
+      padding: $spacing-sm $spacing-md;
+      border-radius: $border-radius-md;
+      cursor: pointer;
+      transition: $transition-fast;
+      text-align: left;
+      font-size: 14px;
+      
+      .popular-list-icon {
+        color: $dark-gray;
+      }
+      
+      &:hover {
+        background-color: $primary-blue;
+        border-color: $primary-blue;
+        color: $white;
+        transform: translateY(-1px);
+        
+        .popular-list-icon {
+          color: $white;
+        }
+      }
+    }
+  }
+
+  &__main-nav {
+    .main-nav-item {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+      padding: $spacing-sm 0;
+      cursor: pointer;
+      transition: $transition-fast;
+      border-radius: $border-radius-sm;
+      font-size: 14px;
+      color: $dark-gray;
+      
+      &:hover {
+        background-color: rgba($primary-blue, 0.1);
+        padding-left: $spacing-sm;
+      }
+      
+      .nav-icon {
+        color: $dark-gray;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    max-width: 300px;
+  }
+}

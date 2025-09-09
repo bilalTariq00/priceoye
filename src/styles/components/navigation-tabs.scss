@@ -1,0 +1,60 @@
+@import '../variables';
+
+.navigation-tabs {
+  background-color: $white;
+  border-bottom: 1px solid $light-gray;
+  margin-bottom: $spacing-xl;
+  
+  &__list {
+    display: flex;
+    padding: 0 150px;
+    overflow-x: auto;
+    gap: $spacing-sm;
+  }
+  
+  &__tab {
+    background: none;
+    border: none;
+    padding: $spacing-lg $spacing-sm;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    
+    border-bottom: 3px solid transparent;
+    transition: $transition-fast;
+    white-space: nowrap;
+    
+    &:hover {
+      color: $primary-blue;
+    }
+    
+    &--active {
+      color: $primary-blue;
+      border-bottom-color: $primary-blue;
+    }
+    
+    &--disabled {
+      color: $light-text;
+      cursor: not-allowed;
+      opacity: 0.5;
+      
+      &:hover {
+        color: $light-text;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .navigation-tabs {
+    &__list {
+      padding: 0 $spacing-md;
+      gap: $spacing-md;
+    }
+    
+    &__tab {
+      padding: $spacing-md $spacing-sm;
+      font-size: 12px;
+    }
+  }
+}
